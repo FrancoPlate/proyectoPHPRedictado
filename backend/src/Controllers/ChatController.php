@@ -172,7 +172,7 @@ class ChatController{
         $existingChat = ChatModel::buscarChatEntreUsuarios($usuario, $user_id);
 
         if (!$existingChat) {
-            return $this->mensaje($response, 'No existe un chat con ese usuario.', 404);
+            return $this->mensaje($response, ['mensaje' => 'No existe un chat con ese usuario.'], 404);
         }
 
         $quantity = $args['quantity'] ? (int) $args['quantity'] : 5;
@@ -185,7 +185,7 @@ class ChatController{
 
         $queryParams = $request->getQueryParams();
         $offset = isset($queryParams['offset']) ?  (int) $queryParams['offset'] : 0;
- 
+    
         $mensajes = MessageModel::obtenerHistoria($existingChat['id'], $quantity, $offset);
 
         return $this->mensaje($response, $mensajes, 200);

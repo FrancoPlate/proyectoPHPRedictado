@@ -40,6 +40,7 @@ public function ObtenerUser(Request $request, Response $response,$args){
     unset($user['username']);
     unset($user['es_publico']);
     $user['isAdmin'] = UserModel::EsAdmin($user_id);
+    $user['id'] = $user_id;
     $response->getBody()->write(json_encode($user));
      return $response->withStatus(200)->withHeader('Content-Type', 'application/json');
 }

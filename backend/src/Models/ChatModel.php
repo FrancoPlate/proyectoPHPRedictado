@@ -47,6 +47,7 @@
                 c.descripcion,
                 c.esta_bloqueado,
                 c.creado_por,
+                c.color,
                 c.usuario_id,
                 -- Nombre del OTRO usuario
                 u.nombre AS nombre_interlocutor,

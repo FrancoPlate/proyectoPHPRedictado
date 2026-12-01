@@ -4,11 +4,13 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import api from '../service/api.js';
 import star from "../assets/star.svg"
+import Spinner from "../components/Spinner.jsx";
 import '../assets/styles/styleStartPage.css'
 import '../assets/styles/colors.css'
 
 function ListadoUsuarios({logueado, isAdmin}) {
 
+  const [cargando, setCargando] = useState(true);
   const [users, setUsers] = useState([]);
   const [busqueda, setBusqueda] = useState('');
   const [ascendente, setAscendente] = useState(true); 
@@ -31,6 +33,7 @@ function ListadoUsuarios({logueado, isAdmin}) {
 
   useEffect(() => {
     const obtenerUsuarios = async () => {
+      setCargando(true);
       try {
         const orden = ascendente ? 'ASC' : 'DESC';
         const respuesta = await api.get('/usuarios', {
@@ -50,8 +53,10 @@ function ListadoUsuarios({logueado, isAdmin}) {
         setUsers([]);
         if (error.response?.status !== 404) {
           console.error("Error al traer los usuarios:", error.response?.status);
-          toast.error(`Error al traer los usuarios: ${error.response?.status}`)
+          toast.error(`Error al traer los usuarios desde el servidor`)
         }
+      }finally {
+        setCargando(false);
       }
     };
 
@@ -63,9 +68,12 @@ function ListadoUsuarios({logueado, isAdmin}) {
     return () => clearTimeout(timer);
   }, [ascendente, paginaActual, busqueda, usuariosPorPagina]);
 
-  const irChat = async (idUser) => {
+  const irChat = async (user) => {
       if(logueado) {
-        navigate('/misChats')
+        navigate(`/misChats/${user.id}`,{
+          state: { nombre: user.nombre, isAdmin: user.is_admin },
+        }
+        )
         }
       else{
         toast.error(`Inicia sesión para entrar a un chat.`)
@@ -90,31 +98,37 @@ function ListadoUsuarios({logueado, isAdmin}) {
         </div>
         {/*Seccion Contenido*/}
         <div className='m-2 p-1 max-w-auto min-h-15 max-h-120 bg-transparent '>
-
-          {users.length > 0 ? (
-            users.map((user)=> (
-              <div key={user.id} className="second-bg-color m-2 p-2 max-w-auto h-12 border third-border-color flex justify-between content-center rounded-2xl transition-all duration-300 hover:shadow-md hover:shadow-[#FFBF00]">
-                  <div className='flex justify-center items-center'>
-                    {user.is_admin?(
-                        <span className='isAdmin'><img className='max-h-4 max-w-4' src={star}/> </span> 
-                      ) : 
-                        <></>
-                    }
-                    
-                    <h3 className='h-auto w-auto mx-1 primary-text-color font-medium'>{user.nombre}</h3>
-                    {isAdmin ?(
-                        <p className='h-6 w-auto mx-1 text-[10px] primary-text-color font-medium flex items-end'>{user.cantidadChats}</p>
-                      ) : 
-                        <></>
-                    }
-                    
-                  </div>
-                  <button onClick={() => irChat(user.id)} className='mx-3 p-1 h-auto w-auto primary-text-color border-b-2 border-transparent transition-all duration-300 ease-out hover:cursor-pointer hover:border-b-[#FFBF00]'>Z</button>
-              </div>
+          { cargando ?
+              ( <div className="flex items-center justify-center">
+                  <Spinner />
+                </div>
+              )
+            :
+            (users.length > 0 ? (
+              users.map((user)=> (
+                <div key={user.id} className="second-bg-color m-2 p-2 max-w-auto h-12 border third-border-color flex justify-between content-center rounded-2xl transition-all duration-300 hover:shadow-md hover:shadow-[#FFBF00]">
+                    <div className='flex justify-center items-center'>
+                      {user.is_admin?(
+                          <span className='isAdmin'><img className='max-h-4 max-w-4' src={star}/> </span> 
+                        ) : 
+                          <></>
+                      }
+                      
+                      <h3 className='h-auto w-auto mx-1 primary-text-color font-medium'>{user.nombre}</h3>
+                      {isAdmin ?(
+                          <p className='h-6 w-auto mx-1 text-[10px] primary-text-color font-medium flex items-end'>{user.cantidadChats}</p>
+                        ) : 
+                          <></>
+                      }
+                      
+                    </div>
+                    <button onClick={() => irChat(user)} className='mx-3 p-1 h-auto w-auto primary-text-color border-b-2 border-transparent transition-all duration-300 ease-out hover:cursor-pointer hover:border-b-[#FFBF00]'>Z</button>
+                </div>
+              ))
+            ):(
+              <p className="mt-4 text-1xl font-medium primary-text-color">No se encontraron Usuarios.</p>
             ))
-          ):(
-            <p className="mt-4 text-1xl font-medium primary-text-color">No se encontraron Usuarios.</p>
-          )}
+          }
         </div>
         {/*Seccion paginacion*/}
         <div className='m-1 flex justify-end h-10 w-auto'>

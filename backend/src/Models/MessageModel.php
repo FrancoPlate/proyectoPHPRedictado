@@ -19,7 +19,11 @@ namespace App\Models;
 
         public static function obtenerHistoria($chat_id, $quantity,$offset){
             $pdo = DB::conexion();
-            $query = "SELECT id,texto,created_at, enviado_por FROM mensaje WHERE chat_id = :chatid ORDER BY created_at DESC LIMIT :quantity OFFSET :offset";
+            $query = "SELECT id, texto, created_at, enviado_por
+                        FROM mensaje
+                        WHERE chat_id = :chatid
+                        ORDER BY created_at DESC, id DESC
+                        LIMIT :quantity OFFSET :offset";
             $stmt = $pdo->prepare($query);
             // añado los datos directamente explícito de tipos enteros
             $stmt->bindValue(':chatid', (int)$chat_id, PDO::PARAM_INT);

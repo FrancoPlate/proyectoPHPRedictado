@@ -15,6 +15,9 @@
 @utility third-text-color{
     @apply text-third
 }
+@utility third-accent-color{
+    @apply accent-third
+}
 @utility primary-text-color{
     @apply text-primary
 }
