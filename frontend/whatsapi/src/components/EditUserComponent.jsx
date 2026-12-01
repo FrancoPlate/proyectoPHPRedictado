@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useNavigate, useLocation } from "react-router-dom";
 import '../assets/styles/colors.css'
@@ -189,7 +189,7 @@ export default function EditUser({ onLogin }) {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
-      <ToastContainer position="top-right" autoClose={3000} />
+      
 
       <div className="w-full max-w-md second-bg-color p-8 rounded-2xl shadow-xl space-y-6">
         {/* ENCABEZADO */}

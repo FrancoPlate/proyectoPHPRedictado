@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useNavigate } from "react-router-dom";
 import authlogin from "../service/auth";
@@ -55,7 +55,7 @@ export default function LoginComponent({ onLogin }) {
     return (
         <div className="min-h-screen flex items-center justify-center px-4">
 
-            <ToastContainer position="top-right" autoClose={3000} />
+            
 
             <form
                 onSubmit={validarLogin}

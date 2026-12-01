@@ -90,7 +90,6 @@ export default function MensajesLista({
 
       {lista.map((m) => {
         const propio = String(m.enviado_por) === String(miId);
-        console.log(String(m.enviado_por) +'==='+ String(miId))
         return (
           <div
             key={m.id}
