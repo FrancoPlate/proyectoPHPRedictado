@@ -4,14 +4,10 @@ const API_URL = import.meta.env.VITE_API_URL;
 
 // LOGIN
 export default async function authlogin(nombre, password) {
-
-  const response = await axios.post(
-    `http://localhost:8080/login`,
-    {
-      username: nombre,
-      password: password
-    }
-  );
+  const response = await axios.post(`${API_URL}/login`, {
+    username: nombre,
+    password: password,
+  });
 
   return response.data;
 }
@@ -21,7 +17,7 @@ export async function CerrarSesion() {
   const token = localStorage.getItem("token");
 
   const response = await axios.post(
-    `http://localhost:8080/logout`,
+    `${API_URL}/logout`,
     {},
     {
       headers: {

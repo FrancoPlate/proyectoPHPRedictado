@@ -8,7 +8,7 @@ export async function crearChat(id, mensaje) {
   const token = localStorage.getItem("token");
 
   const response = await axios.post(
-    `http://localhost:8080/chats/${id}`,
+    `${API_URL}/chats/${id}`,
     { mensaje },
     {
       headers: {
@@ -26,7 +26,7 @@ export async function getChats() {
   const token = localStorage.getItem("token");
 
   const response = await axios.get(
-    `http://localhost:8080/chats`,
+    `${API_URL}/chats`,
     {
       headers: {
         Authorization: `Bearer ${token}`
@@ -42,7 +42,7 @@ export async function getHistoria(id, quantity , offset ) {
   const token = localStorage.getItem("token");
 
   const response = await axios.get(
-    `http://localhost:8080/chats/${id}/historia/${quantity}`,
+    `${API_URL}/chats/${id}/historia/${quantity}`,
     {
       headers: {
         Authorization: `Bearer ${token}`
@@ -61,7 +61,7 @@ export async function actualizarChat(id, datos) {
   const token = localStorage.getItem("token");
 
   const response = await axios.put(
-    `http://localhost:8080/chats/${id}`,
+    `${API_URL}/chats/${id}`,
     datos,
     {
       headers: {
@@ -79,7 +79,7 @@ export async function eliminarMensaje(id) {
   const token = localStorage.getItem("token");
 
   const response = await axios.delete(
-    `http://localhost:8080/mensajes/${id}`,
+    `${API_URL}/mensajes/${id}`,
     {
       headers: {
         Authorization: `Bearer ${token}`
