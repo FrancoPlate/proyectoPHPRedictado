@@ -81,17 +81,11 @@ class ChatController{
 
     public function getChats(Request $request, Response $response)
     {
-        
-        $usuario = $request->getAttribute('usuario');
-        $result = chatModel::listarChatsDeUsuario($usuario);
-        
-        if(empty($result)){
-            return $this->mensaje($response, [
-                "mensaje" => "No tenés conversaciones activas.",
-                "chats" => []
-            ], 201);
-        }
-        return $this->mensaje($response, $result, 200);
+      $usuario = (int) $request->getAttribute('usuario');
+      $result = ChatModel::listarChatsDeUsuario($usuario);
+      // devuelve los chats del usuario logeado o un array vacio.
+      $response->getBody()->write(json_encode($result));
+      return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
     }
 
     public function putChat(Request $request, Response $response, array $args)
