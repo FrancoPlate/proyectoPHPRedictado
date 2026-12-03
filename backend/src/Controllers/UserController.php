@@ -50,7 +50,7 @@ public function ObtenerUsuario(Request $request, Response $response,$args)
 {   $id=(int)$args['user_id'];
     $user_id=(int)$request->getAttribute('usuario');  
     if ($user_id !== $id && !UserModel::EsAdmin($user_id)) {
-      return $this->mensaje($response,"No se puede acceder a otro perfil que no sea propio",401);
+      return $this->mensaje($response,"No se puede acceder a otro perfil que no sea propio",403);
     }
     $user=UserModel::ObtenerUsuario($id);
     if(!$user){
@@ -67,7 +67,7 @@ public function EditarUsuario(Request $request, Response $response,$args)
     $password=$datosActualizar['password']??"";
     $es_public=$datosActualizar['is_public']??null;
     if ($user_id !== $id && !UserModel::EsAdmin($user_id)) {
-      return $this->mensaje($response,"No se puede acceder a otro perfil que no sea propio",401);
+      return $this->mensaje($response,"No se puede acceder a otro perfil que no sea propio",403);
     }
     $user=UserModel::ObtenerUsuario($id); // verificamos que exista el usuario a actualizar
     if(!$user){
@@ -79,11 +79,13 @@ public function EditarUsuario(Request $request, Response $response,$args)
     if(!empty($nombre)&&((strlen($nombre)<2)||(strlen($nombre)>50))){
        return $this->mensaje($response,"El nombre debe poseer minimo 2 letras maximo 50",400);
     }
-    if ((!empty($password))&&((!preg_match('/[a-z]/', $password)) ||!preg_match('/[A-Z]/', $password) ||!preg_match('/[0-9]/', $password) ||!preg_match('/[^a-zA-Z0-9]/', $password) ||strlen($password) < 8 ||strlen($password) > 15)) {
-      return $this->mensaje($response,"La contraseña al menos debe tener 1 minúscula, 1 mayúscula, 1 número, 1 carácter especial, minimo 8 caracteres, maximo 15 caracteres",400);
-    }   
+    if (!empty($password)) {
+      if (!preg_match('/[a-z]/', $password) || !preg_match('/[A-Z]/', $password) || !preg_match('/[0-9]/', $password) || !preg_match('/[^a-zA-Z0-9]/', $password) || strlen($password) < 8 || strlen($password) > 15) {
+      return $this->mensaje($response, "La contraseña debe tener al menos 1 minúscula, 1 mayúscula, 1 número, 1 carácter especial, mínimo 8 y máximo 15 caracteres", 400);}
+ 
     $password = password_hash($password, PASSWORD_BCRYPT);
-     UserModel::ActualizarDatos($nombre,$password,$es_public,$id);
+    }
+      UserModel::ActualizarDatos($nombre,$password,$es_public,$id);
      return $this->mensaje($response,"Actualizacion de datos exitosa",200);
 }
 public function EliminarUsuario(Request $request, Response $response,$args)
