@@ -3,7 +3,7 @@ import axios from 'axios';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import ChatsPage from './pages/MisChatsPage.jsx'
+import ChatsPage from './pages/misChatsPage.jsx'
 import StartPage from './pages/StartPage.jsx'
 import Register from './pages/RegistroPage.jsx'
 import EditarPage from './pages/EditUserPage.jsx'
