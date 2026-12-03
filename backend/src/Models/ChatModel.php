@@ -51,8 +51,7 @@
                 c.esta_bloqueado,
                 c.creado_por,
                 c.usuario_id,
-
-                u2.is_admin as soy_admin,
+                c.color,
                 u.is_admin as interlocutor_es_admin,
                 -- Nombre del OTRO usuario
                 u.nombre AS nombre_interlocutor,
@@ -65,9 +64,7 @@
                 ELSE c.creado_por 
             END
 
-            -- 2. me traigo mi usuario para ver si es admin
-            JOIN usuario u2 ON (c.creado_por=u2.id or c.usuario_id = u2.id) AND u2.id != u.id
-            -- 3. Traemos solo el último mensaje de cada chat usando una subconsulta
+            -- 2. Traemos solo el último mensaje de cada chat usando una subconsulta
             LEFT JOIN mensaje m ON m.id = (
                 SELECT id 
                 FROM mensaje 
@@ -77,8 +74,8 @@
             )
 
 
-            -- 4. Filtramos para que traiga únicamente los chats del usuario actual
-            WHERE c.creado_por = :user OR c.usuario_id = :user AND u2.id= :user
+            -- 3. Filtramos para que traiga únicamente los chats del usuario actual
+            WHERE c.creado_por = :user OR c.usuario_id = :user 
             ORDER BY COALESCE(m.created_at, c.created_at) DESC";
 
 
