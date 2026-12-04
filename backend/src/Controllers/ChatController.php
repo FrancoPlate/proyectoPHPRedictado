@@ -181,9 +181,10 @@ class ChatController{
         $offset = isset($queryParams['offset']) ?  (int) $queryParams['offset'] : 0;
     
         $mensajes = MessageModel::obtenerHistoria($existingChat['id'], $quantity, $offset);
-
-        return $this->mensaje($response, $mensajes, 200);
-    }
+        // retonar un array vacio si no tiene mensaje el chat caso contario los mensajes del chat
+        $response->getBody()->write(json_encode($mensajes));
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(200);   
+     }
 
     private function mensaje($response, $msj, $num): Response {
         $response->getBody()->write(json_encode($msj));
