@@ -26,7 +26,25 @@ npm install
 ```
 
 ---
+### 3. Crear el archivo de variables de entorno
 
+Crear un archivo llamado `.env` dentro de la carpeta `frontend/whatsapi`.
+
+Agregar el siguiente contenido:
+
+    VITE_API_URL=http://localhost:8000
+
+**Importante:** Se debe reemplazar `http://localhost:8000` por la URL y el puerto donde se encuentre ejecutándose el backend. Es decir, hay que configurar la dirección correspondiente al backend para que el frontend pueda comunicarse correctamente con él.
+
+---
+
+### 4. Ejecutar el frontend
+
+Desde una terminal, ubicarse dentro de la carpeta `frontend/whatsapi` y ejecutar:
+
+    npm run dev
+
+Una vez iniciado, la terminal mostrará la URL local desde la cual se podrá acceder al frontend.
 ## 📦 Instalación manual de librerías
 
 Si estás configurando el proyecto desde cero y necesitás instalar cada librería individualmente, ejecutá los siguientes comandos en tu terminal:
