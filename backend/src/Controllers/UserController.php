@@ -76,8 +76,10 @@ public function EditarUsuario(Request $request, Response $response,$args)
     if(empty($nombre)&&(empty($password))&&($es_public===null)){
       return $this->mensaje($response,"al menos se debe editar un campo",400);
     }
-    if((empty(trim($nombre)))||(!preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$/u', $nombre))||(strlen(trim($nombre))<2)||(strlen($nombre)>50)){
+    if($nombre!==""){ 
+      if((empty(trim($nombre)))||((!preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$/u', $nombre))||(strlen(trim($nombre))<2)||(strlen($nombre)>50))){
       return $this->mensaje($response,"El nombre debe poseer mínimo 2 letras y máximo 50. Solo se permiten letras.",400);
+      }
     }
     if (!empty($password)) {
       if (!preg_match('/[a-z]/', $password) || !preg_match('/[A-Z]/', $password) || !preg_match('/[0-9]/', $password) || !preg_match('/[^a-zA-Z0-9]/', $password) || strlen($password) < 8 || strlen($password) > 15) {
