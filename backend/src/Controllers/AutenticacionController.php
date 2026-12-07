@@ -44,10 +44,7 @@ public function IniciarSesion(Request $request,Response $response){
             "token_expired_at" => $exp
         ], IsLoggedMiddleware::$secret, 'HS256');
 
-        $response->getBody()->write(json_encode([
-            "mensaje" => "Usuario logueado",
-            "token" => $token
-        ]));     
+        $response->getBody()->write(json_encode(["Usuario logueado","$token"]));    
     AutenticacionModel::ActualizarToken($user['id'],$token,$exp);
   return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
 
