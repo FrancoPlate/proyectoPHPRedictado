@@ -133,11 +133,14 @@ A continuación se detallan los nuevos endpoints agregados y las modificaciones 
   * **Corrección:** Se solucionó un bug por el cual, al actualizar los datos del perfil sin enviar una nueva contraseña, se sobrescribía/alteraba la contraseña actual del usuario en la base de datos.
 * **`crearUsuario`**
   * **Corrección:** Se ajustaron y corrigieron validaciones y errores de tipado en los parámetros recibidos durante el registro de un nuevo usuario.
-
+**
 * **`newChat`**
   * **Cambio realizado:** se modifico el status code de 401 a 403 para evitar conflictos con el token invalido ect.
 
 * **getChats y getHistory**
   * **Cambio realizado:** se modificaron para que devuelva un unico array, antes devolvia un array de array.
-    
+* **Login**
+  * **Corrección** ahora devuele un array con el mensaje "usuario logueado" y el token.
+* **editarUsuario**
+  * **Corrección** se valido que el nombre solo contenga letras.
 
