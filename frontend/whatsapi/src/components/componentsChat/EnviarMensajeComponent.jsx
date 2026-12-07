@@ -18,7 +18,7 @@ export default function EnviarMensaje({
   color,
   esAdmin,
   deshabilitado,
-  motivo,soyAdmin,onEliminarUsuario,onEditarContrasena
+  motivo,soyAdmin,onEliminarUsuario,onEditarContrasena,idChat
 }) {
   
   const [mensaje, setMensaje] = useState("");
@@ -113,7 +113,7 @@ const confirmarAccion = async () => {
         </button>
       </div>
 
-      {mostrarAccionesAdmin && (
+      {idChat !=null && mostrarAccionesAdmin && (
         <div className="flex gap-2 mt-2">
           <button
             type="button"
