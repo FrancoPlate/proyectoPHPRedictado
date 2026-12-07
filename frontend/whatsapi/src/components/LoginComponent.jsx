@@ -38,7 +38,7 @@ export default function LoginComponent({ onLogin }) {
 
         try {
             const response = await authlogin(username, password);
-            localStorage.setItem("token", response['token']);
+            localStorage.setItem("token", response[1]);
             await onLogin();  
             toast.success("Login Exitoso");
             navigate("/", { replace: true });
