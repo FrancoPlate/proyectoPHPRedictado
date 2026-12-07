@@ -13,8 +13,8 @@ public function crearUsuario(Request $request, Response $response)
         $username=$user['username']??"";
         $password=$user['password']??"";
         $nombre=$user['nombre']?? "";
-        if ((empty($username))&&(!preg_match('/^@[a-zA-Z]+$/', $username)) ||(strlen($username) < 5) || (strlen($username) > 12)){
-          return $this->mensaje($response,"El username debe poseer minimo 5 letras incluido @ al principio,caracteres maximo 15",400);       
+        if ((empty($username))||(!preg_match('/^@[a-zA-Z0-9]+$/', $username)) ||(strlen($username) < 5) || (strlen($username) > 12)){
+          return $this->mensaje($response,"El username debe poseer minimo 5 letras incluido @ al principio,caracteres maximo 12, solo se permiten letras y numeros ademas del @ del inicio",400);       
         }
         if(UserModel::UsuarioExistente($username)){
           return $this->mensaje($response,"El username ya existe pruebe con otro",400);
@@ -22,8 +22,8 @@ public function crearUsuario(Request $request, Response $response)
         if ((empty($password))||(!preg_match('/[a-z]/', $password)) ||!preg_match('/[A-Z]/', $password) ||!preg_match('/[0-9]/', $password) ||!preg_match('/[^a-zA-Z0-9]/', $password) ||strlen($password) < 8 ||strlen($password) > 15) {
            return $this->mensaje($response,"La contraseña al menos debe tener 1 minúscula, 1 mayúscula, 1 número, 1 carácter especial, minimo 8 caracteres, maximo 15 caracteres",400);
         }
-        if((empty($nombre))&&(!preg_match('/^[a-zA-Z]+$/', $nombre))||(strlen($nombre)<2)||(strlen($nombre)>50)){
-          return $this->mensaje($response,"El nombre debe poseer minimo 2 letras maximo 50",400);
+        if((empty(trim($nombre)))||(!preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$/u', $nombre))||(strlen(trim($nombre))<2)||(strlen($nombre)>50)){
+          return $this->mensaje($response,"El nombre debe poseer minimo 2 letras maximo 50, solo se permiten letras",400);
         }
         $password=password_hash($password,PASSWORD_BCRYPT);
         Usermodel::RegistrarUsuario($username, $nombre, $password);
@@ -76,8 +76,8 @@ public function EditarUsuario(Request $request, Response $response,$args)
     if(empty($nombre)&&(empty($password))&&($es_public===null)){
       return $this->mensaje($response,"al menos se debe editar un campo",400);
     }
-    if(!empty($nombre)&&((strlen($nombre)<2)||(strlen($nombre)>50))){
-       return $this->mensaje($response,"El nombre debe poseer minimo 2 letras maximo 50",400);
+    if((empty(trim($nombre)))||(!preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$/u', $nombre))||(strlen(trim($nombre))<2)||(strlen($nombre)>50)){
+      return $this->mensaje($response,"El nombre debe poseer mínimo 2 letras y máximo 50. Solo se permiten letras.",400);
     }
     if (!empty($password)) {
       if (!preg_match('/[a-z]/', $password) || !preg_match('/[A-Z]/', $password) || !preg_match('/[0-9]/', $password) || !preg_match('/[^a-zA-Z0-9]/', $password) || strlen($password) < 8 || strlen($password) > 15) {
