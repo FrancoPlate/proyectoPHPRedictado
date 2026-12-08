@@ -210,7 +210,7 @@ export default function MostrarChat({
         soyAdmin={soyAdmin}
         onEliminarUsuario={eliminarUsuario}
         onEditarContrasena={editarContrasena}
-        idChat={chatInfo.id}
+        idChat={chatInfo.id??null}
       />
     </div>
   );
