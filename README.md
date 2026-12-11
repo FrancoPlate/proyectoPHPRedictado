@@ -45,7 +45,11 @@ DB_PASS=seminariophp
 Importante: Los valores que se encuentran a la derecha del signo = deberán configurarse según la configuración de la base de datos.
 Una vez completados estos pasos, el proyecto estará configurado para continuar con su instalación y ejecución.
 
+##  Documentación del Frontend
 
+La documentación correspondiente al frontend del proyecto se encuentra dentro de la carpeta `frontend/whatsapi`.
+
+Para consultar las instrucciones de instalación, configuración y ejecución de la interfaz gráfica, se deberá acceder al archivo `README.md` ubicado en dicha carpeta.
 
 ## 📌 Convenciones de Respuesta de la API
 
