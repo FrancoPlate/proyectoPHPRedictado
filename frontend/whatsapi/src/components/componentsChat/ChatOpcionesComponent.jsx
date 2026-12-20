@@ -85,7 +85,7 @@ export default function ChatOpciones({
             </button>
           )}
 
-          {!estaBloqueado(chat) ? (
+          {estaBloqueado(chat) ? (
             <p className="text-sm">Este chat está bloqueado.</p>
           ) : null}
 
