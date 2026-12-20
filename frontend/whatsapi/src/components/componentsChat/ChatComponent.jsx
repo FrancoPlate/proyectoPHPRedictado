@@ -1,3 +1,4 @@
+import { useRef, useEffect } from 'react';
 import Chat from './MostrarChatComponent.jsx';
 import CrearChat from './CrearChatComponent.jsx';
 import {claseDeTexto} from "../../utils/colores"
@@ -16,7 +17,15 @@ function ChatComponent({
   onModificado,
 }) {
   let contenido;
-  const fondo = chatActivo?.color || COLOR_POR_DEFECTO;  
+  const contenedorRef = useRef(null);
+  const fondo = chatActivo?.color || COLOR_POR_DEFECTO;
+
+  useEffect(() => {
+    if (contenedorRef.current) {
+      contenedorRef.current.style.backgroundColor = fondo;
+    }
+  }, [fondo]);
+
   if (!userId) {
     contenido = (
       <div className="flex-1 flex items-center justify-center">
@@ -60,11 +69,12 @@ function ChatComponent({
     );
   }
   
+  
 
   return (
     <div
       className={`w-2/3  flex flex-col border-l second-border-color overflow-hidden second-text-color`}
-      style={{ backgroundColor: fondo }}
+      ref={contenedorRef}
     >
       <div className="px-5 py-4 border-b border-black/10">
         <h1 className={`text-xl font-bold ${claseDeTexto(fondo)}`}>{nombre ?? "Chat"}</h1>

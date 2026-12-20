@@ -70,11 +70,8 @@ function ListadoUsuarios({logueado, isAdmin}) {
 
   const irChat = async (user) => {
       if(logueado) {
-        navigate(`/misChats/${user.id}`,{
-          state: { nombre: user.nombre, isAdmin: user.is_admin },
-        }
-        )
-        }
+        navigate(`/misChats/${user.id}`,{state: { nombre: user.nombre, isAdmin: user.is_admin },})
+      }
       else{
         toast.error(`Inicia sesión para entrar a un chat.`)
         navigate('/login')
@@ -105,6 +102,7 @@ function ListadoUsuarios({logueado, isAdmin}) {
               )
             :
             (users.length > 0 ? (
+              
               users.map((user)=> (
                 <div key={user.id} className="second-bg-color m-2 p-2 max-w-auto h-12 border third-border-color flex justify-between content-center rounded-2xl transition-all duration-300 hover:shadow-md hover:shadow-[#FFBF00]">
                     <div className='flex justify-center items-center'>
@@ -122,7 +120,7 @@ function ListadoUsuarios({logueado, isAdmin}) {
                       }
                       
                     </div>
-                    <button onClick={() => irChat(user)} className='mx-3 p-1 h-auto w-auto primary-text-color border-b-2 border-transparent transition-all duration-300 ease-out hover:cursor-pointer hover:border-b-[#FFBF00]'>Z</button>
+                    <button onClick={() => irChat(user)} className='mx-3 p-1 h-auto w-auto primary-text-color border-b-2 border-transparent transition-all duration-300 ease-out hover:cursor-pointer hover:border-b-[#FFBF00]'>Ir a Chat</button>
                 </div>
               ))
             ):(

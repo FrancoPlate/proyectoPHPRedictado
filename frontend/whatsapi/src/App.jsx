@@ -8,7 +8,7 @@ import StartPage from './pages/StartPage.jsx'
 import Register from './pages/RegistroPage.jsx'
 import EditarPage from './pages/EditUserPage.jsx'
 import Login from './pages/LoginPage.jsx'
-import MainLayout from './utils/MainLayout.jsx'
+import MainLayout from './layout/MainLayout.jsx'
 import api from './service/api.js';
 
 function App() {

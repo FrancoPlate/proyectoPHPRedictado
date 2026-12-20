@@ -143,4 +143,5 @@ A continuación se detallan los nuevos endpoints agregados y las modificaciones 
   * **Corrección** ahora devuele un array con el mensaje "usuario logueado" y el token.
 * **editarUsuario**
   * **Corrección** se valido que el nombre solo contenga letras.
-
+* **Modificaciones pedidas**
+  * se agrego dos capas que fuerzan los tipos de datos, en el back fuerza antes de enviarlo al frontend, así no depende del entorno y en el frontend se agrego una funcion que fuerza el estado estaBloqueado a un int. 

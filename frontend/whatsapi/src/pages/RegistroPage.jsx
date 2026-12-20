@@ -157,7 +157,7 @@ function Registro() {
           type="submit"
           className="w-full third-bg-color border third-border-color second-text-color font-semibold py-3 rounded-lg transition duration-300 shadow-md cursor-pointer"
         >
-          Ingresar
+          Registrar
         </button>
 
         {/* Login */}

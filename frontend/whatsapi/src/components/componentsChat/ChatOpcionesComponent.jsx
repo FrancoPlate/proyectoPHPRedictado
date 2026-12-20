@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
 import {claseDeTexto} from "../../utils/colores"
+import {estaBloqueado} from '../../utils/chat.js'
 // Vacía o 20-40 caracteres entre letras, números y espacios
 const validarDescripcion = (descripcion) => {
   const errores = [];
@@ -74,7 +75,7 @@ export default function ChatOpciones({
 
       {abierto && (
         <div className="absolute right-0 mt-2 w-64 z-10 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 shadow-xl p-4 space-y-4">
-          {!chat.esta_bloqueado && (
+          {!estaBloqueado(chat) && (
             <button
               type="button"
               onClick={bloquear}
@@ -84,7 +85,7 @@ export default function ChatOpciones({
             </button>
           )}
 
-          {chat.esta_bloqueado ? (
+          {!estaBloqueado(chat) ? (
             <p className="text-sm">Este chat está bloqueado.</p>
           ) : null}
 

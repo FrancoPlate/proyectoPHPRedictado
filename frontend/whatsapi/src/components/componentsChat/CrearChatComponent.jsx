@@ -6,7 +6,7 @@ import EnviarMensaje from "./EnviarMensajeComponent";
 
 export default function CrearChatComponent({ userId, esAdmin_otro, soyAdmin, onCreado }) {
   const navigate = useNavigate();
-
+  
   // El chat se crea recién al enviar el primer mensaje
   const enviar = async (texto) => {
     try {

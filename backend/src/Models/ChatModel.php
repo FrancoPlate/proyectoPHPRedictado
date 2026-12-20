@@ -81,7 +81,19 @@
 
             $stmt = $pdo->prepare($query2);
             $stmt->execute([":user" => $user]);
-            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+            $chats = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+            //parche devolver el tipo de dato que se necesita para enteros y booleanos
+            foreach ($chats as &$c) {
+                $c['id']                    = (int) $c['id'];
+                $c['creado_por']            = (int) $c['creado_por'];
+                $c['usuario_id']            = (int) $c['usuario_id'];
+                $c['esta_bloqueado']        = (bool) $c['esta_bloqueado'];
+                $c['interlocutor_es_admin'] = (bool) $c['interlocutor_es_admin'];
+            }
+            unset($c);
+
+            return $chats;
         }
 
         public static function actualizarChat($chat_id, $name,$desc,$color,$esta_bloqueado){

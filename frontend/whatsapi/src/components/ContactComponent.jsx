@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import '../assets/styles/colors.css';
+import {estaBloqueado} from '../utils/chat.js'
 
 function Contact({ chats, chatActivo, onSeleccionarChat }){
   return(
@@ -10,7 +11,7 @@ function Contact({ chats, chatActivo, onSeleccionarChat }){
 
       <div className="flex-1 overflow-y-auto">
         {chats.map((chat) => {
-          const bloqueado = !!chat.esta_bloqueado;
+          const bloqueado =  estaBloqueado(chat);
           const titulo = chat.nombre_interlocutor || chat.nombre;
           const activo = chatActivo?.id === chat.id;
           return (

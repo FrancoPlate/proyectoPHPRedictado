@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
+import {estaBloqueado} from '../../utils/chat.js'
 import {
   getHistoria,
   actualizarChat,
@@ -168,7 +169,7 @@ export default function MostrarChat({
     navigate("/editarUsuario", { state: { userId } });
   };
 
-  const bloqueado = Boolean(chatInfo?.esta_bloqueado);
+  const bloqueado = estaBloqueado(chatInfo);
   const esperandoRespuesta =
     mensajes.length === 1 && Number(mensajes[0].enviado_por) === miId;
 
