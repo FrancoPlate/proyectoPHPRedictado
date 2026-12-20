@@ -22,7 +22,7 @@ function Contact({ chats, chatActivo, onSeleccionarChat }){
               title={chat.descripcion} // Evento hover nativo con la descripción
               className={`flex items-center px-4 py-3 border-l-4 second-border-color transition-all duration-300 ease-out ${
               bloqueado 
-                  ? 'opacity-40 bg-slate-900/50 cursor-not-allowed text-gray-400'  //bloqueado
+                  ? 'opacity-40 bg-slate-900/50 cursor-pointer text-gray-400'  //bloqueado
                   : activo
                   ? 'third-border-color cursor-pointer' 
                   : 'hover:third-border-color cursor-pointer'
