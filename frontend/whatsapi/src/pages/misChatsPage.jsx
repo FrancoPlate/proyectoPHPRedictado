@@ -68,7 +68,7 @@ function MisChats({ isAdmin, miId }) {
       : Boolean(state?.isAdmin);
 
   const seleccionarChat = (chat) => {
-    if (chat.esta_bloqueado) return;
+    if (chat.esta_bloqueado) ;
     navigate(`/misChats/${interlocutorDe(chat)}`);
   };
 
